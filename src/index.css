@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========== ベース ========== */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #1A2A3A;
+  background: #FFFFFF;
+}
+
+/* ========== ユーティリティ ========== */
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* ========== ブランドグラデーション ========== */
+.grad-pink {
+  background: linear-gradient(135deg, #E5007F 0%, #FF4081 100%);
+}
+.grad-pink-soft {
+  background: linear-gradient(180deg, #FFF5F9 0%, #FFFFFF 100%);
+}
+.grad-magenta {
+  background: linear-gradient(135deg, #880E4F 0%, #E5007F 60%, #F06292 100%);
+}
+
+/* ========== グロー（影） ========== */
+.glow-pink {
+  box-shadow: 0 10px 40px -10px rgba(229, 0, 127, 0.4);
+}
+.glow-orange {
+  box-shadow: 0 8px 24px -6px rgba(255, 107, 53, 0.5);
+}
+
+/* ========== アニメーション ========== */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes shine {
+  from { background-position: -200% 0; }
+  to   { background-position:  200% 0; }
+}
+.shine-text {
+  background: linear-gradient(90deg, #E5007F 25%, #F06292 50%, #E5007F 75%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 3s linear infinite;
+}
+
+/* ========== 入力フォーム ========== */
+.input-lp {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #F5D5E2;
+  background: #FFFFFF;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1A2A3A;
+  outline: none;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.input-lp:focus {
+  border-color: #E5007F;
+  box-shadow: 0 0 0 3px rgba(229, 0, 127, 0.12);
+}
